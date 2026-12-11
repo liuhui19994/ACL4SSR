@@ -678,6 +678,16 @@ OpenClash 的 `/etc/openclash/config/` 里有 `Rstar TK.yaml` / `ikunn.yaml` / `
 
 模块文件：`Clash/openclash-overwrite.ini`（10 个规则集：AI-All / Gemini / Google / GoogleFCM / Meta / Muse / TikTok / 台湾媒体 / MyTVSuper / Emby）
 
+> **新增规则类别时必须同步更新这个文件**——否则路由器上的覆写模块永远看不到新类别。
+> 不要手改，跑生成器：在 `scripts/gen-overwrite.py` 的 `GROUPS` 里加一行（yaml 名 / provider key / 出口组），然后
+>
+> ```sh
+> python3 scripts/gen-overwrite.py && git commit -am "feat: 加 <类别>" && git push private main
+> ```
+>
+> provider key 沿用现有的 `oc_*` 命名，别为了整齐改名——改名会在路由器 `/etc/openclash/rule_provider/` 残留旧文件。
+> `Clash/domain/` 里出现新 yaml 但 `GROUPS` 没写时，脚本会告警并暂用 `🚀 节点选择`。
+
 ### 订阅式添加（推荐，以后新增类别不用再手动改）
 
 覆盖模块 → 左侧「+ 添加新模块」→ 来源选**订阅链接** → 填
