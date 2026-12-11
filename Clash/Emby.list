@@ -1,2 +1,27 @@
-# 内容：emby
+# NAME: Emby
+# Emby 影视服（自建 / 机场自带媒体库）—— 走代理落地，直连容易被限速或不通
+# 维护: liuhui19994
+#
+# 说明:
+#   DOMAIN-SUFFIX 逐域名列出，覆盖各站点主域与子域
+#   DOMAIN-KEYWORD,emby 兜底，捕获未列出的新 emby 站点（含 pornemby 这类命名）
+#
+# 域名清单:
+#   emby2.69yun69.net / emby3.69yun69.net / emby2.69yun69.com / emby3.69yun69.com
+#   emby.oceancloud.asia / nsfw.oceancloud.asia
+#   emby.shufu.club
+#   emby666.alien666.de5.net
+#   g.pornemby.org / p.pornemby.org
+
+DOMAIN-SUFFIX,emby2.69yun69.net
+DOMAIN-SUFFIX,emby3.69yun69.net
+DOMAIN-SUFFIX,emby2.69yun69.com
+DOMAIN-SUFFIX,emby3.69yun69.com
+DOMAIN-SUFFIX,emby.oceancloud.asia
+DOMAIN-SUFFIX,nsfw.oceancloud.asia
+DOMAIN-SUFFIX,emby.shufu.club
+DOMAIN-SUFFIX,emby666.alien666.de5.net
+DOMAIN-SUFFIX,g.pornemby.org
+DOMAIN-SUFFIX,p.pornemby.org
+
 DOMAIN-KEYWORD,emby
