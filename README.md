@@ -670,3 +670,49 @@ OpenClash 的 `/etc/openclash/config/` 里有 `Rstar TK.yaml` / `ikunn.yaml` / `
 **不要直接把这几个文件塞进 `proxy-provider`** —— 它们是完整配置（含自己的 proxy-groups / rules），虽然 mihomo 只会读 `proxies:` 段不会串味，但路径在 OpenClash 容器外，`type: file` 的 `path` 受 SAFE_PATHS 限制。
 
 正确做法：**去机场后台复制订阅链接**，填到 `airport.url`。
+
+## 🧩 已有机场订阅：用覆写模块加规则（不用改订阅）
+
+`yaml/*.yaml` 是整份配置，适合自建节点。如果你是**用机场订阅**、只想在订阅之上追加本仓库的规则集，
+用 OpenClash 的**覆写模块**（Overwrite Module），订阅本身一个字节都不用改。
+
+模块文件：`Clash/openclash-overwrite.ini`（10 个规则集：AI-All / Gemini / Google / GoogleFCM / Meta / Muse / TikTok / 台湾媒体 / MyTVSuper / Emby）
+
+### 订阅式添加（推荐，以后新增类别不用再手动改）
+
+覆盖模块 → 左侧「+ 添加新模块」→ 来源选**订阅链接** → 填
+
+```
+https://raw.githubusercontent.com/liuhui19994/ACL4SSR/main/Clash/openclash-overwrite.ini
+```
+
+→ 更新时间填 **1 天** → 打开启用开关 → **重启插件**。
+
+之后仓库里加新类别，路由器按周期自动拉新版本，不需要再去界面里改。
+
+> `cdn.jsdelivr.net/gh/liuhui19994/ACL4SSR@main/Clash/openclash-overwrite.ini` 是等价的镜像，raw 被墙时用这个。
+
+### 手动添加
+
+不选文件直接点「下一步」→ 名称填 `ACL4SSR` → 创建 → 把 `openclash-overwrite.ini` 整段粘进去 → Save → 开开关 → 重启插件。
+
+### 三条必须遵守的写法
+
+| 写法 | 原因 |
+|---|---|
+| 文件**必须有 `[YAML]` 段头** | 没有段头，`overwrite_file()` 直接跳过整份内容，不报错、不生效 |
+| 规则段写 **`+rules:`**（前缀 `+`，前置插入） | 写成 `rules:` 会把机场订阅的**全部规则整体替换**，只剩这里几条 |
+| 新建模块**默认是关闭的**，要手动开开关 | 不开开关等于没写；改完 `reload` 不生效，必须**重启插件** |
+
+`rule-providers` 是 Hash，默认合并即递归合并，只新增 `oc_*` 键，机场自带的 provider 原样保留，不用加 `+`。
+
+### 生效验证（路由器上跑）
+
+```sh
+ls -l /etc/openclash/rule_provider/oc_*.yaml       # provider 是否落地
+grep -n "RULE-SET,oc_" /etc/openclash/*.yaml       # 规则是否进运行配置
+grep -i "oc_emby" /tmp/openclash.log | tail -5     # 日志里的 ruleCount
+```
+
+`ruleCount: 0` 说明 `behavior` 和文件格式没配对：`behavior: domain` 配 `payload:` 的 yaml 才对，
+纯文本 `.list` 必须写 `behavior: classical` + `format: text`。
