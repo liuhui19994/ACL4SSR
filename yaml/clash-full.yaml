@@ -624,7 +624,7 @@ rule-providers:
   emby_32:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/cmliu/ACL4SSR/main/Clash/Emby.list
+    url: https://raw.githubusercontent.com/liuhui19994/ACL4SSR/9530868203e80aa04debc23d032b56cfeefe621e/Clash/Emby.list
     path: ./ruleset/emby_32.list
     interval: 86400
     format: text
