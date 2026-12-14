@@ -624,7 +624,7 @@ rule-providers:
   emby_direct_33:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/liuhui19994/ACL4SSR/SHA_PLACEHOLDER/Clash/EmbyDirect.list
+    url: https://raw.githubusercontent.com/liuhui19994/ACL4SSR/2a731d02b57a1d7c39d73ab0b16d6733cf79aed9/Clash/EmbyDirect.list
     path: ./ruleset/emby_direct_33.list
     interval: 86400
     format: text
@@ -632,7 +632,7 @@ rule-providers:
   emby_32:
     type: http
     behavior: classical
-    url: https://raw.githubusercontent.com/liuhui19994/ACL4SSR/SHA_PLACEHOLDER/Clash/Emby.list
+    url: https://raw.githubusercontent.com/liuhui19994/ACL4SSR/2a731d02b57a1d7c39d73ab0b16d6733cf79aed9/Clash/Emby.list
     path: ./ruleset/emby_32.list
     interval: 86400
     format: text
