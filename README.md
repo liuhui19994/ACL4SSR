@@ -26,6 +26,8 @@
 | `Meta.list` | 24 | Facebook / Instagram / Messenger / Threads / WhatsApp / Meta AI / Muse AI |
 | `TaiwanMedia.list` | 15 | 台湾流媒体全集：LiTV / 4GTV / OFiii / 巴哈姆特 / Hami Video / KKTV / friDay / LINE TV / myVideo / CatchPlay |
 | `MyTVSuper.list` | 6 | 香港 myTV SUPER 全集：mytvsuper.com/.hk/.com.hk + tvbanywhere + tvb.com + tvb.com.hk |
+| `Emby.list` | 10 | 走代理的 Emby 站（自建 / 机场自带），末尾 `DOMAIN-KEYWORD,emby` 兜底 |
+| `EmbyDirect.list` | 8 | **直连** Emby 站：g.pornemby.org + play.aemby.top / zhu.t21w2.cn / zealotmat.uk / mlhyy.top / hxd.as174.de + `IP-CIDR,118.31.170.242/32` |
 
 > `Gemini-Full.list` 取代上游 `Gemini.list`（13 条，2025-06 停更）。
 > `Google.list` 合并取代上游 `PlayStore.list`（6 条）+ 原 `X.list` + 原 `GooglePlay-Full.list`。
@@ -35,6 +37,13 @@
 
 同样七份数据，换成 `payload:` 列表。**domain 行为比 classical 匹配更快，推荐用这个。**
 
+> `EmbyDirect.yaml` 里没有 `118.31.170.242`：`behavior: domain` 的 payload 只接受域名，
+> 裸 IP 只能进 classical 的 `EmbyDirect.list`；覆写模块里由 `scripts/gen-overwrite.py` 的
+> `EXTRA_RULES` 补一行字面 `IP-CIDR,118.31.170.242/32,DIRECT,no-resolve`。
+
+> **EmbyDirect 必须排在 Emby 前面。** `Emby.list` 末尾的 `DOMAIN-KEYWORD,emby` 命中
+> `g.pornemby.org`（`pornemby` 里含 `emby`），排后面等于没生效。
+
 ### `yaml/clash-full.yaml` — 开箱即用配置
 
 **在你现有 misub 配置上做加法，不是另起一套。** 分组、规则顺序、DNS 全部沿用你原来那份：
@@ -42,8 +51,8 @@
 | 项目 | 原有 | 变动 | 现在 |
 |---|---:|---|---:|
 | 策略组 | 27 | +6（🎵 TikTok / Google / 📱 Meta / 📺 台湾媒体 / 📺 香港媒体 / 恢复 8 组后净增） | **32** |
-| rule-provider | 41 | +9 | **50** |
-| 规则 | 43 | +9 | **52** |
+| rule-provider | 41 | +10 | **51** |
+| 规则 | 43 | +10 | **53** |
 
 **2026-11-05 起分组恢复默认**：之前删掉的 8 组（🎥 奈飞视频 / 📺 巴哈姆特 / 📺 哔哩哔哩 / Ⓜ️ 微软Bing / Ⓜ️ 微软云盘 / Ⓜ️ 微软服务 / 🎮 游戏平台 / 🎶 网易音乐）连同 13 个 provider 和 13 条规则全部恢复，只在默认之上保留 5 个自定义组：
 
@@ -676,7 +685,7 @@ OpenClash 的 `/etc/openclash/config/` 里有 `Rstar TK.yaml` / `ikunn.yaml` / `
 `yaml/*.yaml` 是整份配置，适合自建节点。如果你是**用机场订阅**、只想在订阅之上追加本仓库的规则集，
 用 OpenClash 的**覆写模块**（Overwrite Module），订阅本身一个字节都不用改。
 
-模块文件：`Clash/openclash-overwrite.ini`（10 个规则集：AI-All / Gemini / Google / GoogleFCM / Meta / Muse / TikTok / 台湾媒体 / MyTVSuper / Emby）
+模块文件：`Clash/openclash-overwrite.ini`（11 个规则集：AI-All / Gemini / Google / GoogleFCM / Meta / Muse / TikTok / 台湾媒体 / MyTVSuper / Emby直连 / Emby）
 
 > **新增规则类别时必须同步更新这个文件**——否则路由器上的覆写模块永远看不到新类别。
 > 不要手改，跑生成器：在 `scripts/gen-overwrite.py` 的 `GROUPS` 里加一行（yaml 名 / provider key / 出口组），然后
@@ -687,6 +696,7 @@ OpenClash 的 `/etc/openclash/config/` 里有 `Rstar TK.yaml` / `ikunn.yaml` / `
 >
 > provider key 沿用现有的 `oc_*` 命名，别为了整齐改名——改名会在路由器 `/etc/openclash/rule_provider/` 残留旧文件。
 > `Clash/domain/` 里出现新 yaml 但 `GROUPS` 没写时，脚本会告警并暂用 `🚀 节点选择`。
+> 规则集表达不了的字面规则（如裸 IP）写在脚本的 `EXTRA_RULES` 里，生成器会把它插到对应 `RULE-SET` 之后。
 
 ### 订阅式添加（推荐，以后新增类别不用再手动改）
 

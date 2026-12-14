@@ -1,0 +1,25 @@
+# NAME: EmbyDirect
+# Emby 直连组 —— 走直连落地，不经代理
+# 维护: liuhui19994
+#
+# 说明:
+#   DOMAIN-SUFFIX 逐域名列出；裸 IP 用 IP-CIDR /32
+#   必须排在 Emby.list 之前：Emby.list 末尾的 DOMAIN-KEYWORD,emby 会把 *.pornemby.org 也吃掉
+#
+# 域名清单:
+#   g.pornemby.org
+#   play.aemby.top
+#   zhu.t21w2.cn
+#   zealotmat.uk
+#   mlhyy.top
+#   hxd.as174.de
+#   118.31.170.242 (IP-CIDR /32)
+
+DOMAIN-SUFFIX,g.pornemby.org
+DOMAIN-SUFFIX,play.aemby.top
+DOMAIN-SUFFIX,zhu.t21w2.cn
+DOMAIN-SUFFIX,zealotmat.uk
+DOMAIN-SUFFIX,mlhyy.top
+DOMAIN-SUFFIX,hxd.as174.de
+
+IP-CIDR,118.31.170.242/32,no-resolve

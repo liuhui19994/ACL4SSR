@@ -39,8 +39,17 @@ GROUPS = [
     ("Meta", "oc_meta", "🇺🇲 美国节点"),
     ("TaiwanMedia", "oc_taiwan_media", "🇹🇼 台湾节点"),
     ("MyTVSuper", "oc_mytvsuper", "🇭🇰 香港节点"),
+    # EmbyDirect 必须排在 Emby 前面：Emby.list 末尾有 DOMAIN-KEYWORD,emby，
+    # 会把 g.pornemby.org 这类新命名的 emby 站点整组吃掉。
+    ("EmbyDirect", "oc_emby_direct", "DIRECT"),
     ("Emby", "oc_emby", "🇭🇰 香港节点"),
 ]
+
+# 规则集本身表达不了的字面规则，按 provider key 追加到 +rules 里对应 RULE-SET 之后。
+# behavior: domain 的 payload 只收域名，裸 IP 必须写成 IP-CIDR 字面规则。
+EXTRA_RULES = {
+    "oc_emby_direct": ["IP-CIDR,118.31.170.242/32,DIRECT,no-resolve"],
+}
 
 DEFAULT_GROUP = "🚀 节点选择"
 
@@ -130,6 +139,8 @@ def main() -> int:
     proxy: DIRECT"""
         )
         rules.append(f"  - RULE-SET,{key},{group}")
+        for extra in EXTRA_RULES.get(key, []):
+            rules.append(f"  - {extra}")
 
     out = HEADER.format(n=len(ordered)) + "\n".join(prov) + FOOTER + "\n".join(rules) + "\n"
     OUT.write_text(out, encoding="utf-8", newline="\n")
