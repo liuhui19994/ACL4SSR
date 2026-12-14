@@ -44,6 +44,8 @@
 > **EmbyDirect 必须排在 Emby 前面。** `Emby.list` 末尾的 `DOMAIN-KEYWORD,emby` 命中
 > `play.aemby.top`（`aemby` 里含 `emby`）这类域名，排后面等于没生效。
 > `g.pornemby.org` 试过直连，已改回 Emby 组走代理。
+> 另外它在覆写模块里有一条 `PINNED_RULES` 字面规则（`DOMAIN-SUFFIX,g.pornemby.org,🇭🇰 香港节点`），
+> 排在所有 RULE-SET 之前，用来对抗路由器上规则集缓存未更新的情况。
 
 ### `yaml/clash-full.yaml` — 开箱即用配置
 

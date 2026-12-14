@@ -51,6 +51,13 @@ EXTRA_RULES = {
     "oc_emby_direct": ["IP-CIDR,118.31.170.242/32,DIRECT,no-resolve"],
 }
 
+# 放在所有 RULE-SET 之前的字面规则：用来对抗路由器上规则集缓存没更新（refresh 模块
+# 只重下 ini，rule_provider/*.yaml 是独立缓存，可能还是旧的）。
+# 需要「某域名必须走某组」且不能被任何规则集抢走时，写在这里。
+PINNED_RULES = [
+    "DOMAIN-SUFFIX,g.pornemby.org,🇭🇰 香港节点",
+]
+
 DEFAULT_GROUP = "🚀 节点选择"
 
 HEADER = """#!NAME = ACL4SSR
@@ -142,7 +149,8 @@ def main() -> int:
         for extra in EXTRA_RULES.get(key, []):
             rules.append(f"  - {extra}")
 
-    out = HEADER.format(n=len(ordered)) + "\n".join(prov) + FOOTER + "\n".join(rules) + "\n"
+    head = [f"  - {r}" for r in PINNED_RULES]
+    out = HEADER.format(n=len(ordered)) + "\n".join(prov) + FOOTER + "\n".join(head + rules) + "\n"
     OUT.write_text(out, encoding="utf-8", newline="\n")
     print(f"✅ 写入 {OUT.relative_to(REPO)}: {len(ordered)} 个规则集, sha={sha[:8]}")
     return 0
