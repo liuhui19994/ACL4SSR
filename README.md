@@ -27,7 +27,7 @@
 | `TaiwanMedia.list` | 15 | 台湾流媒体全集：LiTV / 4GTV / OFiii / 巴哈姆特 / Hami Video / KKTV / friDay / LINE TV / myVideo / CatchPlay |
 | `MyTVSuper.list` | 6 | 香港 myTV SUPER 全集：mytvsuper.com/.hk/.com.hk + tvbanywhere + tvb.com + tvb.com.hk |
 | `Emby.list` | 10 | 走代理的 Emby 站（自建 / 机场自带），末尾 `DOMAIN-KEYWORD,emby` 兜底 |
-| `EmbyDirect.list` | 8 | **直连** Emby 站：g.pornemby.org + play.aemby.top / zhu.t21w2.cn / zealotmat.uk / mlhyy.top / hxd.as174.de + `IP-CIDR,118.31.170.242/32` |
+| `EmbyDirect.list` | 7 | **直连** Emby 站：play.aemby.top / zhu.t21w2.cn / zealotmat.uk / mlhyy.top / hxd.as174.de + `IP-CIDR,118.31.170.242/32` |
 
 > `Gemini-Full.list` 取代上游 `Gemini.list`（13 条，2025-06 停更）。
 > `Google.list` 合并取代上游 `PlayStore.list`（6 条）+ 原 `X.list` + 原 `GooglePlay-Full.list`。
@@ -42,7 +42,8 @@
 > `EXTRA_RULES` 补一行字面 `IP-CIDR,118.31.170.242/32,DIRECT,no-resolve`。
 
 > **EmbyDirect 必须排在 Emby 前面。** `Emby.list` 末尾的 `DOMAIN-KEYWORD,emby` 命中
-> `g.pornemby.org`（`pornemby` 里含 `emby`），排后面等于没生效。
+> `play.aemby.top`（`aemby` 里含 `emby`）这类域名，排后面等于没生效。
+> `g.pornemby.org` 试过直连，已改回 Emby 组走代理。
 
 ### `yaml/clash-full.yaml` — 开箱即用配置
 

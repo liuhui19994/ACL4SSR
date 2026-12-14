@@ -1,11 +1,10 @@
 # Emby 直连组（EDirect）—— 走直连落地，不经代理
 #
-# 说明: 这些站点自建/国内可达，走代理反而被限速或阻断；g.pornemby.org 从 Emby 组迁入。
+# 说明: 这些站点自建/国内可达，走代理反而被限速或阻断。（g.pornemby.org 试过直连，已改回 Emby 组）
 # 说明: behavior: domain 的 payload 只接受域名，118.31.170.242 是裸 IP，
 #       只能写在 Clash/EmbyDirect.list 的 IP-CIDR 里；覆写模块由生成脚本单独插入同一行字面规则。
 #
 # 域名清单:
-#   g.pornemby.org
 #   play.aemby.top
 #   zhu.t21w2.cn
 #   zealotmat.uk
@@ -14,7 +13,6 @@
 #   118.31.170.242 (IP-CIDR /32)
 
 payload:
-  - '+.g.pornemby.org'
   - '+.play.aemby.top'
   - '+.zhu.t21w2.cn'
   - '+.zealotmat.uk'

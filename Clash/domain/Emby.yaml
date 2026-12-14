@@ -1,5 +1,5 @@
 # Emby 影视服（自建 / 机场自带媒体库）—— 走代理落地
-# g.pornemby.org 已移至 EmbyDirect（直连）
+# g.pornemby.org 在 EmbyDirect 试过直连后已改回本组（走代理）
 #
 # 说明: 逐域名列出，覆盖各站点主域与子域
 # 说明: behavior: domain 的 payload 只接受域名，无法表达 DOMAIN-KEYWORD 兜底；
@@ -10,7 +10,7 @@
 #   emby.oceancloud.asia / nsfw.oceancloud.asia
 #   emby.shufu.club
 #   emby666.alien666.de5.net
-#   p.pornemby.org
+#   p.pornemby.org / g.pornemby.org
 
 payload:
   - '+.emby2.69yun69.net'
@@ -21,4 +21,5 @@ payload:
   - '+.nsfw.oceancloud.asia'
   - '+.emby.shufu.club'
   - '+.emby666.alien666.de5.net'
+  - '+.g.pornemby.org'
   - '+.p.pornemby.org'
